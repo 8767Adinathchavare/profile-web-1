@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile — MR ADII</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0b0714;
+      --card:#7b4fb0;
+      --dark:#0f0b12;
+      --accent:#b58fe0;
+      --glass: rgba(255,255,255,0.03);
+      --white: #f5f3f7;
+      --muted: rgba(255,255,255,0.7);
+    }
+    html,body{height:100%}
+    body{
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(ellipse at top left, rgba(106,86,145,0.10), transparent 20%), var(--bg);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px 18px;
+      display:flex;align-items:flex-start;justify-content:center;
+      min-height:100vh;
+    }/* Particle canvas sits behind */
+#particles{
+  position:fixed;inset:0;z-index:0;pointer-events:none
+}
+
+/* Card */
+.card{
+  width:380px;max-width:94vw;background:linear-gradient(180deg,var(--card), #6a3f95 60%);
+  border-radius:18px;padding:28px 20px 10px;position:relative;z-index:2;box-shadow:0 20px 40px rgba(2,0,0,0.6);
+  overflow:visible
+}
+
+/* top icons */
+.top-row{display:flex;justify-content:space-between;align-items:center}
+.icon-btn{width:36px;height:36px;border-radius:8px;background:transparent;border:2px solid rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center}
+
+/* round profile */
+.avatar-wrap{display:flex;justify-content:center;margin-top:6px}
+.avatar{width:120px;height:120px;border-radius:50%;border:6px solid rgba(15,11,18,0.9);background:#ddd;background-size:cover;background-position:center;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+
+h1.title{font-size:20px;text-align:center;margin-top:14px;letter-spacing:4px}
+
+/* curved bottom to separate top purple and lower dark area */
+.card::after{
+  content:"";position:absolute;left:0;right:0;bottom:-36px;height:72px;background:var(--dark);border-bottom-left-radius:18px;border-bottom-right-radius:18px;z-index:1;transform:translateY(20%);
+  box-shadow:0 30px 30px rgba(2,0,0,0.6)
+}
+
+/* info section (dark) */
+.info{
+  position:relative;background:var(--dark);margin-top:40px;padding:22px;border-radius:14px;z-index:3
+}
+.section-title{font-weight:700;margin-bottom:12px;font-size:18px}
+.divider{width:44px;height:4px;background:var(--white);border-radius:6px;margin-top:6px;margin-bottom:12px}
+.about-text{color:var(--muted);line-height:1.6;font-size:14px}
+
+.socials{display:flex;gap:12px;margin-top:16px}
+.socials a{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:2px solid rgba(255,255,255,0.08);text-decoration:none;color:var(--white)}
+
+.actions{display:flex;gap:12px;margin-top:22px}
+.btn{flex:1;padding:12px 8px;border-radius:28px;font-weight:700;letter-spacing:2px;cursor:pointer;border:2px solid transparent}
+.btn.follow{background:linear-gradient(90deg,var(--card),var(--accent));color:var(--dark)}
+.btn.contact{background:transparent;border-color:var(--card);color:var(--card)}
+
+/* small footer shadow */
+.card-shadow{height:14px;width:100%;background:linear-gradient(90deg,rgba(0,0,0,0.5),transparent);border-radius:8px;margin-top:18px}
+
+/* responsive tweaks */
+@media (max-width:420px){
+  .avatar{width:100px;height:100px}
+}
+
+  </style>
+</head>
+<body><canvas id="particles"></canvas>
+
+<main class="card" role="main">
+  <div class="top-row">
+    <div class="icon-btn" title="menu">≡</div>
+    <div class="icon-btn" title="mail">✉</div>
+  </div>  <div class="avatar-wrap">
+    <div class="avatar" id="avatar" style="background-image:url(adi.jpg);"></div>
+  </div>  <h1 class="title" id="displayName">▪ 𝐀𝐃𝐈𝐈 𝐜𝐡𝐚𝐯𝐚𝐫𝐞
+  ▪</h1>  <div class="info">
+    <div class="section-title">About</div>
+    <div class="divider"></div>
+    <div class="about-text" id="aboutText">
+      ✦ Class: ɢʀᴀᴅᴜᴀᴛᴇᴅ | Collage: MGM ✦<br><br>
+      ~ ADII ~<br><br>
+      • skills: Angular.JS | React.JS | JavaScript | HTML | CSS •
+    </div><div class="socials">
+  <a href="https://github.com/8764adinathchavare">😽</a>
+  <a href="https://instagram.com/adinath_chavare2431">📸</a>
+  <a href="https://t.me/Adinath_chavare">✈</a>
+  <a href="#" aria-label="YouTube">▶</a>
+</div>
+
+<div class="actions">
+  <button class="btn follow">FOLLOW</button>
+  <button class="btn contact">CONTACT</button>
+</div>
+
+  </div>
+</main><script>
+// ---------- Simple particle background (canvas) ----------
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+const particles = [];
+const count = Math.round((W*H)/80000);
+
+function rand(min,max){return Math.random()*(max-min)+min}
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+addEventListener('resize',resize);
+
+class P{constructor(){this.x=rand(0,W);this.y=rand(0,H);this.vx=rand(-0.25,0.25);this.vy=rand(-0.25,0.25);this.r=rand(1,3);this.alpha=rand(0.2,0.9)}
+  update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0)this.x=W; if(this.x>W)this.x=0; if(this.y<0)this.y=H; if(this.y>H)this.y=0}
+  draw(){ctx.beginPath();ctx.globalAlpha=this.alpha;ctx.fillStyle='rgba(190,160,230,1)';ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();}
+}
+
+for(let i=0;i<count;i++)particles.push(new P());
+
+function loop(){ctx.clearRect(0,0,W,H);
+  // subtle connection lines
+  for(let i=0;i<particles.length;i++){
+    const p = particles[i]; p.update(); p.draw();
+    for(let j=i+1;j<particles.length;j++){const q=particles[j];const dx=p.x-q.x;const dy=p.y-q.y;const d=Math.hypot(dx,dy);
+      if(d<120){ctx.beginPath();ctx.globalAlpha=0.06;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(180,140,220,1)';ctx.lineWidth=1;ctx.stroke();}
+    }
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ----------------- Small helper: replace placeholders -----------------
+// If you want to programmatically set name/photo/socials, you can call setProfile()
+function setProfile({name,photo,about,socials}){
+  if(name)document.getElementById('displayName').textContent = name;
+  if(photo)document.getElementById('avatar').style.backgroundImage = url("${photo}");
+  if(about)document.getElementById('aboutText').innerHTML = about.replace(/
+/g,'<br>');
+  if(socials && Array.isArray(socials)){
+    const nodes = document.querySelectorAll('.socials a');
+    nodes.forEach((a,i)=>{a.href = socials[i]||'#'})
+  }
+}
+
+// Example: uncomment and edit to set your real data automatically
+
+setProfile({
+  name: '▪ ADINATH CHAWARE ▪',
+  photo: 'profile photo, // save the photo you sent as profile.jpg in the same folder as this HTML
+  about: '✦ Class: Graduated | College: MGM ✦
+~ Adinath Chavare ~
+• Angular | JavaScript | HTML | CSS •',
+  socials: [
+    'https://github.com/8764adinathchavare',
+    'https://instagram.com/adinath_chavare2431',
+    'https://t.me/Adinath_chavare',
+    'https://youtube.com/'
+  ]
+});
+
+</script></body>
+</html>
